@@ -1,4 +1,4 @@
-const ANTHROPIC_API_URL = "/api/anthropic/v1/messages";
+const ANTHROPIC_API_URL = "/.netlify/functions/anthropic";
 
 export async function runAIAudit(text) {
   const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
