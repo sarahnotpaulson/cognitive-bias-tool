@@ -1,20 +1,10 @@
 const ANTHROPIC_API_URL = "/.netlify/functions/anthropic";
 
 export async function runAIAudit(text) {
-  const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
-
-  if (!apiKey) {
-    throw new Error(
-      "Missing VITE_ANTHROPIC_API_KEY. Add it to your .env file."
-    );
-  }
-
   const response = await fetch(ANTHROPIC_API_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
     },
     body: JSON.stringify({
       model: "claude-sonnet-4-6",
