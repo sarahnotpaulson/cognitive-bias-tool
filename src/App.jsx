@@ -53,7 +53,7 @@ export default function App() {
         setResults({ ...res, inputLen: text.length });
       }
     } catch (err) {
-      setError("Could not reach Claude API. Switch to Rule-based mode or check your API key.");
+      setError("Error: " + (err.message || JSON.stringify(err)));
     } finally {
       setLoading(false);
     }
